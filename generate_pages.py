@@ -1,4 +1,5 @@
 import os
+import random
 
 if not os.path.exists("template.html"):
     print("오류: template.html 파일이 없습니다.")
@@ -7,7 +8,89 @@ if not os.path.exists("template.html"):
 with open("template.html", "r", encoding="utf-8") as f:
     template_content = f.read()
 
-# 서울 25개 구 전체 + 경기 31개 시·군 전체 + 인천 10개 구·군 전체
+# ==========================================
+# 60가지 고품질 메타 디스크립션 템플릿 풀 (SEO 최적화)
+# ==========================================
+DESC_TEMPLATES = [
+    "{loc} 전지역 24시간 출장마사지 퀸즈홈테라피. 100% 후불제 안심 케어, 타이·아로마·스웨디시 25~35분 빠른 방문.",
+    "{loc} 어디서나 편안하게 누리는 24시 프리미엄 출장마사지. 선입금·예약금 일체 없는 100% 후불제 시스템.",
+    "{loc} 계신 곳으로 찾아가는 1:1 맞춤 홈케어. 자택, 모텔, 호텔, 오피스텔 30분 내 도착 안심 테라피.",
+    "{loc} 24시간 출장마사지 전문 퀸즈홈테라피. 건식 힐링, 아로마, 스웨디시, 한국인 관리사 맞춤 케어 코스.",
+    "{loc} 전지역 빠른 방문 홈테라피. 지친 하루의 피로를 머무는 공간에서 100% 후불 결제로 안전하게 풀어드립니다.",
+    "{loc} 1등 힐링 방문 케어 서비스. 예약 후 25~35분 내 신속 도착, 선입금 없는 정직한 100% 후불제 운영.",
+    "{loc} 전지역 24시 출장마사지 퀸즈홈테라피. 뭉친 어깨와 허리 피로를 풀어주는 맞춤형 프리미엄 테라피 안내.",
+    "{loc} 출장마사지 예약 및 방문 안내. 자택과 호텔 어디서나 이용 가능한 100% 후불 안심 힐링 테라피.",
+    "{loc} 야간 및 새벽에도 언제든 빠른 배정. 철저한 마인드와 실력을 갖춘 전문 관리사의 정성스러운 힐링 코스.",
+    "{loc} 인근 24시간 상시대기 출장마사지. 아로마, 건식, 감성 스웨디시까지 도착 후 결제하는 안전한 시스템.",
+    
+    "{loc} 전지역 출장마사지 만족도 1위. 100% 후불제 운영으로 예약금 걱정 없이 편안하게 이용하세요.",
+    "{loc} 머무시는 집, 출장 호텔로 30분 내 도착. 하루의 피로를 말끔히 지워주는 퀸즈홈테라피 프리미엄 서비스.",
+    "{loc} 24시간 1:1 맞춤 출장 테라피. 강한 압의 건식부터 부드러운 아로마 릴렉싱까지 완벽한 힐링 케어.",
+    "{loc} 빠른 방문 24시 출장마사지 퀸즈. 정성 가득한 관리와 위생적인 서비스, 안심 후불 결제 지원.",
+    "{loc} 전지역 야간·새벽 긴급 방문 가능. 지친 몸을 위한 타이 지압, 힐링 스웨디시 전문 테라피.",
+    "{loc} 선입금 없는 투명한 100% 후불 출장마사지. 원하시는 시간에 맞춰 25분 내 빠른 방문 배정.",
+    "{loc} 아파트, 빌라, 오피스텔, 호텔 방문 전문. 머무는 공간을 프라이빗 스파로 만들어 드립니다.",
+    "{loc} 전문 테라피스트의 손길로 누리는 깊은 휴식. 건식·아로마·VIP 스페셜 100% 후불 맞춤 코스.",
+    "{loc} 출장마사지 추천 퀸즈홈테라피. 신속한 도착과 철저한 프라이버시 보장, 안심 후불 결제.",
+    "{loc} 24시간 언제나 열려있는 방문 케어. 편안한 공간에서 최고의 힐링과 재충전의 시간을 선사합니다.",
+
+    "{loc} 출장마사지 100% 후불제 안심 예약. 계신 위치만 말씀해주시면 최단거리 관리사가 신속 방문합니다.",
+    "{loc} 어디서나 부를 수 있는 24시 프리미엄 힐링 케어. 타이 스트레칭, 아로마 릴렉싱 완벽 지원.",
+    "{loc} 출장 호텔, 원룸, 자택 전지역 25~35분 내 방문. 피로 회복을 위한 퀸즈홈테라피 시그니처 코스.",
+    "{loc} 24시간 연중무휴 출장마사지. 예약금 없는 100% 후불제로 언제나 믿고 이용하실 수 있습니다.",
+    "{loc} 굳은 근육과 만성 피로를 시원하게 날려주는 전문 수기 관리. 프라이빗 홈케어 서비스.",
+    "{loc} 전지역 24시 빠른 배정 퀸즈홈테라피. 스웨디시, 한국인 관리사 맞춤 코스 완비, 후불제 안심 이용.",
+    "{loc} 나만의 공간에서 편안하게 받는 감성 힐링 테라피. 예약 후 빠르게 찾아가는 맞춤 출장 서비스.",
+    "{loc} 선입금 사기 걱정 없는 100% 현장 후불 결제. 안전하고 품격 있는 {loc} 대표 출장마사지.",
+    "{loc} 전지역 자택 및 숙소 30분 도착 보장. 최고급 오일과 맞춤 압 조절로 극상의 휴식을 제공합니다.",
+    "{loc} 밤낮없이 언제나 이용 가능한 24시간 홈타이·스웨디시. 도착 후 결제하는 100% 안심 시스템.",
+
+    "{loc} 일상에 지친 당신을 위한 프리미엄 방문 테라피. 정성을 다하는 퀸즈홈테라피의 특별한 힐링 케어.",
+    "{loc} 전지역 24시간 출장마사지 상담 환영. 퇴근 후 집에서, 출장지 숙소에서 편안하게 누려보세요.",
+    "{loc} 빠른 배정과 친절한 매너의 퀸즈홈테라피. 100% 후불제로 예약금 부담 없이 편안하게 이용하세요.",
+    "{loc} 부드러운 아로마부터 시원한 건식 지압까지. 손끝으로 전하는 정성스러운 힐링 수기 케어.",
+    "{loc} 24시간 언제든 편하게 전화 한 통으로 예약. {loc} 인근 25분 내 빠른 방문을 약속합니다.",
+    "{loc} 믿을 수 있는 100% 후불 방문 서비스. 내 집에서 편안하게 경험하는 최고급 스파 케어.",
+    "{loc} 출장마사지 프리미엄의 기준 퀸즈홈테라피. 위생적이고 품격 있는 맞춤 테라피를 제공합니다.",
+    "{loc} 전지역 오피스텔·원룸·호텔 30분 내 도착. 만성 피로와 스트레스를 시원하게 날려드립니다.",
+    "{loc} 편안한 휴식이 필요할 때 찾는 24시 출장 홈케어. 타이, 아로마, 감성 스웨디시 완비.",
+    "{loc} 예약금 0원, 도착 후 결제하는 정직한 시스템. 품격 있는 관리사 배정으로 만족을 드립니다.",
+
+    "{loc} 24시간 상시대기 퀸즈홈테라피. 계신 곳의 주소와 시간만 알려주시면 신속하게 방문합니다.",
+    "{loc} 전지역 프라이빗 1:1 방문 마사지. 전문 교육을 이수한 베테랑 관리사의 섬세한 손길.",
+    "{loc} 호텔·모텔·자택 어디든 부르면 달려갑니다. 25~35분 내 신속 방문, 100% 후불제 운영.",
+    "{loc} 피로에 지친 하루 끝에 선물하는 달콤한 휴식. 건식·아로마·VIP 스페셜 맞춤 코스.",
+    "{loc} 24시 출장마사지 No.1 퀸즈홈테라피. 선입금 요구 없이 도착 후 결제하는 안심 케어 서비스.",
+    "{loc} 전지역 언제 어디서나 편안하게. 이동할 필요 없이 내 방에서 즐기는 프리미엄 힐링 타임.",
+    "{loc} 전문적인 실력과 정성을 겸비한 20~30대 전문 관리사 상시대기. 완벽한 1:1 맞춤 케어.",
+    "{loc} 늦은 새벽에도 즉시 출장 가능. 뭉친 근육을 풀어주는 시원한 건식 지압과 스트레칭 코스.",
+    "{loc} 전지역 24시간 친절 상담 대기. 고객님의 컨디션에 딱 맞춘 최적의 힐링 코스를 추천합니다.",
+    "{loc} 안심하고 이용하는 100% 후불제 출장마사지. 빠른 이동과 정성스러운 관리로 보답합니다.",
+
+    "{loc} 머무시는 공간에서 누리는 프라이빗 힐링. 예약 후 빠르게 방문하는 퀸즈홈테라피 24시 케어.",
+    "{loc} 24시간 출장마사지 전문. 선입금 전혀 없는 안전한 시스템으로 언제든 편안하게 이용하세요.",
+    "{loc} 전지역 자택, 출장지 숙소 25분 내 빠른 배정. 몸과 마음이 모두 가벼워지는 극상의 힐링.",
+    "{loc} 하루의 피로를 풀어주는 맞춤형 방문 테라피. 아로마 오일 케어와 림프 순환 스웨디시.",
+    "{loc} 100% 후불 결제로 더욱 안심되는 출장마사지. 친절하고 꼼꼼한 관리사 배정 서비스.",
+    "{loc} 24시간 운영되는 프리미엄 홈케어. 지친 일상에 활력을 불어넣는 퀸즈 시그니처 테라피.",
+    "{loc} 전지역 어디서나 전화 한 통이면 30분 내 도착. 편안한 공간에서 최고의 휴식을 경험하세요.",
+    "{loc} 건식 타이, 아로마, 스웨디시, 한국인 코스 완비. 철저한 위생 관리와 정성스러운 수기 케어.",
+    "{loc} 출장마사지 잘하는 곳 퀸즈홈테라피. 선입금 없는 100% 후불제로 예약금 사기 걱정 제로.",
+    "{loc} 전지역 24시간 신속 방문 보장. 프라이빗하고 아늑한 나만의 공간에서 즐기는 완벽한 재충전."
+]
+
+# 인덱스 카운터 (중복 없이 60개 템플릿을 골고루 순환 사용)
+desc_idx = 0
+
+def get_next_desc(loc_name):
+    global desc_idx
+    template = DESC_TEMPLATES[desc_idx % len(DESC_TEMPLATES)]
+    desc_idx += 1
+    return template.format(loc=loc_name)
+
+# ==========================================
+# 서울 25구 + 경기 31시군 + 인천 10구군 데이터
+# ==========================================
 regions_data = {
     "seoul": {
         "name": "서울",
@@ -107,8 +190,8 @@ for sido_key, sido_val in regions_data.items():
     
     page = template_content
     page = page.replace("{{BREADCRUMBS}}", breadcrumbs)
-    page = page.replace("{{PAGE_TITLE}}", f"{sido_val['name']} 출장마사지 | 퀸즈홈테라피 24시 프리미엄 케어")
-    page = page.replace("{{PAGE_DESC}}", f"{sido_val['name']} 전지역 24시간 출장마사지 퀸즈홈테라피. 100% 후불제 안심 힐링 케어.")
+    page = page.replace("{{PAGE_TITLE}}", f"{sido_val['name']} 출장마사지 24시 홈케어 | 퀸즈홈테라피")
+    page = page.replace("{{PAGE_DESC}}", get_next_desc(f"{sido_val['name']}"))
     page = page.replace("{{REGION_NAME}}", f"{sido_val['name']} 전지역")
     page = page.replace("{{HERO_DESC}}", f"{sido_val['name']} 전지역 어디서나 머무시는 곳으로 25~35분 내에 빠르게 방문합니다.")
     page = page.replace("{{SUB_NAV_TITLE}}", f"📍 {sido_val['name']} 시·군·구 선택")
@@ -130,11 +213,12 @@ for sido_key, sido_val in regions_data.items():
         
         breadcrumbs = f'<a href="/">홈</a> <span>&gt;</span> <a href="/{sido_key}/">{sido_val["name"]}</a> <span>&gt;</span> {gu_info["name"]}'
         
+        full_gu_name = f"{sido_val['name']} {gu_info['name']}"
         page = template_content
         page = page.replace("{{BREADCRUMBS}}", breadcrumbs)
-        page = page.replace("{{PAGE_TITLE}}", f"{sido_val['name']} {gu_info['name']} 출장마사지 | 퀸즈홈테라피")
-        page = page.replace("{{PAGE_DESC}}", f"{sido_val['name']} {gu_info['name']} 전지역 24시간 출장마사지 퀸즈홈테라피.")
-        page = page.replace("{{REGION_NAME}}", f"{sido_val['name']} {gu_info['name']}")
+        page = page.replace("{{PAGE_TITLE}}", f"{full_gu_name} 출장마사지 24시 | 퀸즈홈테라피")
+        page = page.replace("{{PAGE_DESC}}", get_next_desc(full_gu_name))
+        page = page.replace("{{REGION_NAME}}", full_gu_name)
         page = page.replace("{{HERO_DESC}}", f"{gu_info['name']} 전지역 계신 곳으로 25~35분 내에 빠르게 방문합니다.")
         page = page.replace("{{SUB_NAV_TITLE}}", f"📍 {gu_info['name']} 세부 동네 선택")
         page = page.replace("{{SUB_NAV_LINKS}}", "\n".join(dong_links))
@@ -156,10 +240,11 @@ for sido_key, sido_val in regions_data.items():
             
             breadcrumbs = f'<a href="/">홈</a> <span>&gt;</span> <a href="/{sido_key}/">{sido_val["name"]}</a> <span>&gt;</span> <a href="/{sido_key}/{gu_key}/">{gu_info["name"]}</a> <span>&gt;</span> {dong}'
             
+            full_dong_name = f"{sido_val['name']} {gu_info['name']} {dong}"
             page = template_content
             page = page.replace("{{BREADCRUMBS}}", breadcrumbs)
-            page = page.replace("{{PAGE_TITLE}}", f"{sido_val['name']} {dong} 출장마사지 | 퀸즈홈테라피 24시")
-            page = page.replace("{{PAGE_DESC}}", f"{sido_val['name']} {gu_info['name']} {dong} 24시간 출장마사지 퀸즈홈테라피.")
+            page = page.replace("{{PAGE_TITLE}}", f"{gu_info['name']} {dong} 출장마사지 | 퀸즈홈테라피 24시")
+            page = page.replace("{{PAGE_DESC}}", get_next_desc(full_dong_name))
             page = page.replace("{{REGION_NAME}}", f"{gu_info['name']} {dong}")
             page = page.replace("{{HERO_DESC}}", f"{dong} 어디서나 머무시는 곳으로 25~35분 내에 빠르게 방문합니다.")
             page = page.replace("{{SUB_NAV_TITLE}}", f"📍 {gu_info['name']} 인근 동네 둘러보기")
@@ -169,4 +254,4 @@ for sido_key, sido_val in regions_data.items():
                 f.write(page)
             count += 1
 
-print(f">> 완료! 서울 25구, 경기 31시군, 인천 10구군 전체를 포함한 총 {count}개의 지역 페이지가 완벽하게 제작되었습니다.")
+print(f">> 완료! 60종의 고유 디스크립션이 순환 적용된 총 {count}개의 지역 페이지가 완벽하게 제작되었습니다.")
